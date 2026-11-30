@@ -1,0 +1,9 @@
+# Senhas e configurações locais: NUNCA vão para o GitHub
+.env
+
+# Dependências do Composer (são baixadas de novo com "composer install")
+vendor/
+
+# Arquivos temporários do PHPUnit
+.phpunit.cache/
+.phpunit.result.cache
