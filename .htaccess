@@ -1,0 +1,15 @@
+# Liga a reescrita de URLs do Apache
+RewriteEngine On
+
+# Repassa o cabeçalho Authorization para o PHP ($_SERVER['HTTP_AUTHORIZATION'])
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+
+# Se o caminho não for um arquivo nem uma pasta que existe, entrega ao index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+
+# Não deixa baixar o banco.sql nem o requisicoes.http pelo navegador
+<FilesMatch "\.(sql|http|md)$">
+    Require all denied
+</FilesMatch>

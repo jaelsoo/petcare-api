@@ -1,0 +1,168 @@
+/* Estilo simples do painel */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f2f5f7;
+    color: #222;
+    margin: 0;
+    padding: 0 16px 40px;
+}
+
+header {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 20px 0 8px;
+}
+
+header h1 {
+    margin: 0;
+    color: #1f6f8b;
+}
+
+.caixa {
+    max-width: 1000px;
+    margin: 16px auto;
+    background: #fff;
+    border-radius: 8px;
+    padding: 16px 20px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.12);
+}
+
+h2 {
+    margin-top: 0;
+    color: #1f6f8b;
+}
+
+h3 {
+    width: 100%;
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 14px;
+    align-items: flex-end;
+    margin-bottom: 16px;
+}
+
+label {
+    display: flex;
+    flex-direction: column;
+    font-size: 13px;
+    color: #444;
+    gap: 3px;
+}
+
+input, select {
+    padding: 6px 8px;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+    font-size: 14px;
+    min-width: 160px;
+}
+
+button {
+    padding: 7px 14px;
+    border: none;
+    border-radius: 4px;
+    background: #1f6f8b;
+    color: #fff;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    opacity: 0.85;
+}
+
+button.secundario {
+    background: #888;
+}
+
+button.perigo {
+    background: #c0392b;
+}
+
+button.pequeno {
+    padding: 4px 8px;
+    font-size: 12px;
+    margin: 1px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+}
+
+th, td {
+    border-bottom: 1px solid #ddd;
+    padding: 6px 8px;
+    text-align: left;
+}
+
+th {
+    background: #e8f1f5;
+}
+
+tr.editando {
+    background: #fff8d6;
+}
+
+.total {
+    color: #555;
+    font-size: 13px;
+}
+
+.filtro {
+    margin-bottom: 10px;
+}
+
+.filtro label {
+    display: inline-flex;
+}
+
+.token code {
+    font-size: 12px;
+    word-break: break-all;
+}
+
+/* Caixa de mensagem: verde para sucesso, vermelha para erro */
+.mensagem {
+    max-width: 1000px;
+    margin: 12px auto 0;
+    padding: 10px 14px;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.mensagem.sucesso {
+    background: #e3f6e8;
+    border: 1px solid #7cc58f;
+}
+
+.mensagem.erro {
+    background: #fbe5e3;
+    border: 1px solid #e08a80;
+}
+
+.mensagem ul {
+    margin: 6px 0 0;
+}
+
+.escondido {
+    display: none;
+}
+
+/* Em telas pequenas, a tabela rola para o lado em vez de estourar a página */
+@media (max-width: 700px) {
+    .caixa {
+        overflow-x: auto;
+    }
+}

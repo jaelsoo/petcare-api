@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PetCare · Painel</title>
+    <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+
+    <header>
+        <h1>PetCare</h1>
+    </header>
+
+    <!-- Mensagem com o resultado da última requisição (status e detail) -->
+    <div id="mensagem" class="mensagem escondido"></div>
+
+    <!-- ===================== LOGIN ===================== -->
+    <section class="caixa">
+        <h2>Login do funcionário</h2>
+
+        <form id="form-login">
+            <label>E-mail
+                <input type="email" id="login-email" value="admin@petcare.com">
+            </label>
+            <label>Senha
+                <input type="password" id="login-senha" value="petcare123">
+            </label>
+            <button type="submit">Entrar</button>
+        </form>
+
+        <div id="logado" class="escondido">
+            <p>Logado. Token válido até <strong id="expira-em"></strong></p>
+            <p class="token">Token: <code id="token-texto"></code></p>
+            <button type="button" id="botao-logout" class="perigo">Sair (logout)</button>
+        </div>
+    </section>
+
+    <!-- ===================== TUTORES ===================== -->
+    <section class="caixa">
+        <h2>Tutores</h2>
+
+        <form id="form-tutor">
+            <h3 id="titulo-form-tutor">Novo tutor</h3>
+            <input type="hidden" id="tutor-id">
+            <label>Nome
+                <input type="text" id="tutor-nome">
+            </label>
+            <label>Telefone
+                <input type="text" id="tutor-telefone" placeholder="(11) 90000-0000">
+            </label>
+            <label>E-mail
+                <input type="text" id="tutor-email" placeholder="nome@email.com">
+            </label>
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelar-tutor" class="secundario">Cancelar edição</button>
+        </form>
+
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Nome</th><th>Telefone</th><th>E-mail</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabela-tutores"></tbody>
+        </table>
+        <p class="total" id="total-tutores"></p>
+    </section>
+
+    <!-- ===================== PETS ===================== -->
+    <section class="caixa">
+        <h2>Pets</h2>
+
+        <form id="form-pet">
+            <h3 id="titulo-form-pet">Novo pet</h3>
+            <input type="hidden" id="pet-id">
+            <label>Nome
+                <input type="text" id="pet-nome">
+            </label>
+            <label>Espécie
+                <select id="pet-especie">
+                    <option value="">-- escolha --</option>
+                    <option value="cachorro">cachorro</option>
+                    <option value="gato">gato</option>
+                    <option value="ave">ave</option>
+                    <option value="roedor">roedor</option>
+                    <option value="outro">outro</option>
+                </select>
+            </label>
+            <label>Raça (opcional)
+                <input type="text" id="pet-raca">
+            </label>
+            <label>Data de nascimento
+                <input type="date" id="pet-data">
+            </label>
+            <label>Peso (kg)
+                <input type="number" id="pet-peso" step="0.01">
+            </label>
+            <label>Tutor
+                <select id="pet-tutor"></select>
+            </label>
+            <button type="submit">Salvar</button>
+            <button type="button" id="cancelar-pet" class="secundario">Cancelar edição</button>
+        </form>
+
+        <div class="filtro">
+            <label>Filtrar por espécie
+                <select id="filtro-especie">
+                    <option value="">todas</option>
+                    <option value="cachorro">cachorro</option>
+                    <option value="gato">gato</option>
+                    <option value="ave">ave</option>
+                    <option value="roedor">roedor</option>
+                    <option value="outro">outro</option>
+                </select>
+            </label>
+        </div>
+
+        <table>
+            <thead>
+                <tr><th>ID</th><th>Nome</th><th>Espécie</th><th>Raça</th><th>Nascimento</th><th>Peso (kg)</th><th>Tutor</th><th>Ações</th></tr>
+            </thead>
+            <tbody id="tabela-pets"></tbody>
+        </table>
+        <p class="total" id="total-pets"></p>
+    </section>
+
+    <script src="app.js"></script>
+</body>
+</html>
