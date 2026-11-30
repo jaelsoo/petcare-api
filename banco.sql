@@ -3,6 +3,9 @@
 -- Apaga e recria tudo do zero (pode rodar quantas vezes quiser)
 -- =========================================================
 
+-- Garante que os acentos sejam lidos como UTF-8
+SET NAMES utf8mb4;
+
 DROP DATABASE IF EXISTS petcare;
 
 CREATE DATABASE petcare
