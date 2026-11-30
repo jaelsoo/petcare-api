@@ -10,7 +10,8 @@
 # Ao lado de cada título está o status esperado.
 ############################################################
 
-@base = http://localhost/petcare
+# Docker (padrão do projeto). No XAMPP, use: http://localhost/petcare
+@base = http://localhost:8080
 @token = {{login.response.body.token}}
 
 
