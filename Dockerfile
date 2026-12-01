@@ -16,5 +16,13 @@ RUN cp "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
 # Copia o código da API para a pasta pública do Apache
 COPY . /var/www/html/
 
+# Versão da aplicação: o pipeline informa a versão real; aparece no /health
+ARG APP_VERSION=dev
+ENV APP_VERSION=${APP_VERSION}
+
+# O Docker chama o /health a cada 10 s; 3 falhas seguidas = contêiner "unhealthy"
+HEALTHCHECK --interval=10s --timeout=5s --start-period=15s --retries=3 \
+    CMD curl -fsS http://localhost/health || exit 1
+
 # A API escuta na porta 80 dentro do contêiner
 EXPOSE 80
