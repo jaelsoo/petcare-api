@@ -185,3 +185,16 @@ function montarPet(array $dados): array
         'tutor_id' => $dados['tutor_id'],
     ];
 }
+
+
+
+// ---------- Logs ----------
+
+// Escreve uma linha de log na saída de erro (stderr).
+// No Docker, essas linhas aparecem em "docker compose logs api".
+// Exemplo: [2026-12-01 10:15:02] INFO GET /tutores -> 200 (8 ms)
+function registrarLog(string $nivel, string $mensagem): void
+{
+    $linha = sprintf("[%s] %s %s\n", date('Y-m-d H:i:s'), $nivel, $mensagem);
+    file_put_contents('php://stderr', $linha);
+}

@@ -31,6 +31,42 @@ if ($base !== '' && str_starts_with($caminho, $base)) {
     $caminho = substr($caminho, strlen($base)) ?: '/';
 }
 
+
+// ======================== LOGS ==============================
+
+// Ao terminar cada requisição, registra: método, rota, status e tempo gasto
+$inicio = microtime(true);
+register_shutdown_function(function () use ($metodo, $caminho, $inicio) {
+    $status = http_response_code();
+    $ms = round((microtime(true) - $inicio) * 1000);
+    $nivel = $status >= 500 ? 'ERRO' : 'INFO';
+    registrarLog($nivel, "{$metodo} {$caminho} -> {$status} ({$ms} ms)");
+});
+
+// Qualquer erro inesperado: grava o detalhe no log e responde 500 em JSON,
+// sem mostrar o erro interno para quem chamou a API
+set_exception_handler(function (Throwable $e) {
+    registrarLog('ERRO', get_class($e) . ': ' . $e->getMessage()
+        . ' em ' . basename($e->getFile()) . ':' . $e->getLine());
+    responder(['detail' => 'Erro interno no servidor'], 500);
+});
+
+
+// ======================= MONITORAMENTO ======================
+
+// GET /health -> diz se a API e o banco estão funcionando (usado pelo Docker e pelo monitoramento).
+// Fica ANTES do "new Tutor()" porque essas classes já conectam no banco ao serem criadas:
+// se o banco estiver fora do ar, o /health precisa responder mesmo assim.
+if ($metodo === 'GET' && $caminho === '/health') {
+    $bancoOk = Conexao::bancoDisponivel();
+    responder([
+        'status' => $bancoOk ? 'ok' : 'erro',
+        'banco' => $bancoOk ? 'ok' : 'indisponível',
+        'versao' => getenv('APP_VERSION') ?: 'dev',
+        'horario' => date('Y-m-d H:i:s'),
+    ], $bancoOk ? 200 : 503);
+}
+
 $tutor = new Tutor();
 $pet = new Pet();
 $autenticacao = new Autenticacao();
@@ -40,7 +76,7 @@ $autenticacao = new Autenticacao();
 if ($metodo === 'GET' && $caminho === '/') {
     responder([
         'mensagem' => 'Bem-vindos à API PetCare!',
-        'rotas' => ['/login', '/logout', '/tutores', '/tutores/{id}', '/tutores/{id}/pets', '/pets', '/pets/{id}'],
+        'rotas' => ['/health', '/login', '/logout', '/tutores', '/tutores/{id}', '/tutores/{id}/pets', '/pets', '/pets/{id}'],
     ]);
 }
 
