@@ -60,6 +60,7 @@ class ApiTest extends TestCase
         $this->assertSame(200, $status);
         $this->assertSame('ok', $corpo['status']);
         $this->assertSame('ok', $corpo['banco']);
+        $this->assertArrayHasKey('versao', $corpo);
     }
 
     // ---------- Consultas públicas ----------
