@@ -1,0 +1,34 @@
+services:
+
+  db:
+    image: mariadb:11.4
+    environment:
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?defina DB_ROOT_PASSWORD no .env}
+      MARIADB_DATABASE: petcare
+      MARIADB_USER: ${DB_USER:?defina DB_USER no .env}
+      MARIADB_PASSWORD: ${DB_PASS:?defina DB_PASS no .env}
+    volumes:
+      - ./banco.sql:/docker-entrypoint-initdb.d/banco.sql:ro
+      - dados-db:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: .
+    ports:
+      - "8080:80"   
+    environment:
+      DB_HOST: db   
+      DB_PORT: 3306
+      DB_NAME: petcare
+      DB_USER: ${DB_USER}
+      DB_PASS: ${DB_PASS}
+    depends_on:
+      db:
+        condition: service_healthy   
+
+volumes:
+  dados-db:

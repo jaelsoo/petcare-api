@@ -1,0 +1,15 @@
+# O que NÃO entra na imagem da API (segurança e tamanho)
+.git
+.github
+.env
+.env.example
+vendor
+tests
+.phpunit.cache
+.phpunit.result.cache
+Dockerfile
+.dockerignore
+docker-compose*.yml
+banco.sql
+requisicoes.http
+README.md

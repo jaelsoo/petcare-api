@@ -12,11 +12,11 @@ class Conexao {
             return self::$conexao;
         }
 
-        $host = "localhost";
-        $dbname = "petcare";
-        $user = "root";
-        $pass = "";      // no XAMPP o root vem sem senha
-        $port = "3306";
+        $host = getenv('DB_HOST') ?: 'localhost';
+        $dbname = getenv('DB_NAME') ?: 'petcare';
+        $user = getenv('DB_USER') ?: 'root';
+        $pass = getenv('DB_PASS') ?: '';
+        $port = getenv('DB_PORT') ?: '3306';
 
         $dsn = "mysql:host={$host};port={$port};dbname={$dbname};charset=utf8mb4";
 
