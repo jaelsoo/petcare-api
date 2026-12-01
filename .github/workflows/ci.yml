@@ -20,6 +20,15 @@ jobs:
       - name: Obter o código (checkout)
         uses: actions/checkout@v4
 
+      - name: Verificar segredos expostos com Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          scan-type: fs
+          scan-ref: .
+          scanners: secret
+          format: table
+          exit-code: '1'
+
       - name: Preparar o PHP 8.2 e o Composer
         uses: shivammathur/setup-php@v2
         with:
@@ -52,6 +61,16 @@ jobs:
 
       - name: Construir a imagem Docker (artefato)
         run: docker build --build-arg APP_VERSION=sha-${GITHUB_SHA::7} -t petcare-api:ci .
+
+      - name: Analisar vulnerabilidades da imagem com Trivy
+        uses: aquasecurity/trivy-action@0.33.1
+        with:
+          image-ref: petcare-api:ci
+          scan-type: image
+          scanners: vuln
+          format: table
+          severity: HIGH,CRITICAL
+          exit-code: '0'
 
       - name: Mostrar os logs em caso de falha
         if: ${{ failure() && steps.preparar_env.outcome == 'success' }}
