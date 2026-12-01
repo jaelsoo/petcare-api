@@ -1,5 +1,5 @@
 # Imagem oficial do PHP 8.2 que já vem com o servidor Apache
-FROM php:8.2-apache
+FROM php:8.6-apache
 
 # Instala a extensão PDO do MySQL/MariaDB e liga o mod_rewrite (usado pelo .htaccess)
 RUN docker-php-ext-install pdo_mysql \
