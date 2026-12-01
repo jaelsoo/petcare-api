@@ -1,10 +1,10 @@
 <?php
 
-
+// ============================================================
 // API PetCare - roteador
 // Cada rota é um "if" que confere o método e o caminho.
 // A última linha responde 404 quando nenhuma rota combinou.
-
+// ============================================================
 
 // Ids da tabela perfil (ver banco.sql)
 const PERFIL_FUNCIONARIO = 1;
@@ -51,6 +51,22 @@ set_exception_handler(function (Throwable $e) {
     responder(['detail' => 'Erro interno no servidor'], 500);
 });
 
+
+// ======================= MONITORAMENTO ======================
+
+// GET /health -> diz se a API e o banco estão funcionando (usado pelo Docker e pelo monitoramento).
+// Fica ANTES do "new Tutor()" porque essas classes já conectam no banco ao serem criadas:
+// se o banco estiver fora do ar, o /health precisa responder mesmo assim.
+if ($metodo === 'GET' && $caminho === '/health') {
+    $bancoOk = Conexao::bancoDisponivel();
+    responder([
+        'status' => $bancoOk ? 'ok' : 'erro',
+        'banco' => $bancoOk ? 'ok' : 'indisponível',
+        'versao' => getenv('APP_VERSION') ?: 'dev',
+        'horario' => date('Y-m-d H:i:s'),
+    ], $bancoOk ? 200 : 503);
+}
+
 $tutor = new Tutor();
 $pet = new Pet();
 $autenticacao = new Autenticacao();
@@ -60,7 +76,7 @@ $autenticacao = new Autenticacao();
 if ($metodo === 'GET' && $caminho === '/') {
     responder([
         'mensagem' => 'Bem-vindos à API PetCare!',
-        'rotas' => ['/login', '/logout', '/tutores', '/tutores/{id}', '/tutores/{id}/pets', '/pets', '/pets/{id}'],
+        'rotas' => ['/health', '/login', '/logout', '/tutores', '/tutores/{id}', '/tutores/{id}/pets', '/pets', '/pets/{id}'],
     ]);
 }
 
