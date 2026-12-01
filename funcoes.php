@@ -10,7 +10,7 @@ const OPCOES_JSON = JSON_PRETTY_PRINT
     | JSON_PRESERVE_ZERO_FRACTION;
 
 // Espécies aceitas para os pets
-const ESPECIES = ['cachorro', 'gato', 'ave', 'roedor', 'outro'];
+const ESPECIES = ['cachorro', 'gato', 'ave', 'roedor', 'reptil', 'outro'];
 
 
 // Envia a resposta em JSON com o status HTTP informado e encerra o script
