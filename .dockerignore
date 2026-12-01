@@ -13,3 +13,6 @@ docker-compose*.yml
 banco.sql
 requisicoes.http
 README.md
+composer.json
+composer.lock
+phpunit.xml
