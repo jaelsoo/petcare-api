@@ -19,9 +19,11 @@ jobs:
     steps:
       - name: Obter o código (checkout)
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Verificar segredos expostos com Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           scan-type: fs
           scan-ref: .
@@ -63,7 +65,7 @@ jobs:
         run: docker build --build-arg APP_VERSION=sha-${GITHUB_SHA::7} -t petcare-api:ci .
 
       - name: Analisar vulnerabilidades da imagem com Trivy
-        uses: aquasecurity/trivy-action@0.33.1
+        uses: aquasecurity/trivy-action@v0.36.0
         with:
           image-ref: petcare-api:ci
           scan-type: image
@@ -93,6 +95,8 @@ jobs:
     steps:
       - name: Obter o código
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - name: Configurar Docker Buildx
         uses: docker/setup-buildx-action@v3
