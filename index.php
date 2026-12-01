@@ -1,10 +1,10 @@
 <?php
 
-// ============================================================
+
 // API PetCare - roteador
 // Cada rota é um "if" que confere o método e o caminho.
 // A última linha responde 404 quando nenhuma rota combinou.
-// ============================================================
+
 
 // Ids da tabela perfil (ver banco.sql)
 const PERFIL_FUNCIONARIO = 1;
@@ -30,6 +30,26 @@ $base = rtrim(dirname($_SERVER['SCRIPT_NAME']), '/\\');
 if ($base !== '' && str_starts_with($caminho, $base)) {
     $caminho = substr($caminho, strlen($base)) ?: '/';
 }
+
+
+// ======================== LOGS ==============================
+
+// Ao terminar cada requisição, registra: método, rota, status e tempo gasto
+$inicio = microtime(true);
+register_shutdown_function(function () use ($metodo, $caminho, $inicio) {
+    $status = http_response_code();
+    $ms = round((microtime(true) - $inicio) * 1000);
+    $nivel = $status >= 500 ? 'ERRO' : 'INFO';
+    registrarLog($nivel, "{$metodo} {$caminho} -> {$status} ({$ms} ms)");
+});
+
+// Qualquer erro inesperado: grava o detalhe no log e responde 500 em JSON,
+// sem mostrar o erro interno para quem chamou a API
+set_exception_handler(function (Throwable $e) {
+    registrarLog('ERRO', get_class($e) . ': ' . $e->getMessage()
+        . ' em ' . basename($e->getFile()) . ':' . $e->getLine());
+    responder(['detail' => 'Erro interno no servidor'], 500);
+});
 
 $tutor = new Tutor();
 $pet = new Pet();
