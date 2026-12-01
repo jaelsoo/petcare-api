@@ -1,0 +1,57 @@
+name: PetCare - Continuous Integration
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: Validacao, testes e build
+    runs-on: ubuntu-latest
+
+    env:
+      DB_USER: petcare_ci
+      DB_PASS: petcare_ci_test
+      DB_ROOT_PASSWORD: root_ci_test
+      API_URL: http://localhost:8080
+
+    steps:
+      - name: Checkout do codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_mysql, mbstring, curl, dom, xml
+          tools: composer:v2
+
+      - name: Instalar dependencias
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Validar sintaxe PHP
+        run: |
+          find . -path './vendor' -prune -o -name '*.php' -type f -print0 | xargs -0 -n1 php -l
+
+      - name: Executar testes unitarios
+        run: composer test:unit
+
+      - name: Subir API e banco de dados
+        run: docker compose up -d --build --wait
+
+      - name: Executar testes de API
+        run: composer test:api
+
+      - name: Construir imagem Docker
+        run: docker build -t petcare-api:ci .
+
+      - name: Exibir logs em caso de falha
+        if: failure()
+        run: docker compose logs
+
+      - name: Encerrar containers
+        if: always()
+        run: docker compose down -v
