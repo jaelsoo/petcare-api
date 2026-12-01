@@ -377,3 +377,17 @@ async function excluirPet(pet) {
 atualizarTelaLogin();
 carregarTutores();
 carregarPets();
+
+// ---------- Status da API no topo do painel (versão e banco) ----------
+async function mostrarStatusApi() {
+    const elemento = document.getElementById('status-api');
+    try {
+        const resposta = await fetch(API + '/health');
+        const dados = await resposta.json();
+        elemento.textContent = 'Versão da API: ' + dados.versao + ' · banco: ' + dados.banco;
+    } catch (erro) {
+        elemento.textContent = 'API fora do ar';
+    }
+}
+
+mostrarStatusApi();
