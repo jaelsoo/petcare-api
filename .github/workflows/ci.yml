@@ -36,10 +36,13 @@ jobs:
         run: vendor/bin/phpunit --testsuite unit --testdox
 
       - name: Criar o .env a partir dos GitHub Secrets
+        id: preparar_env
         env:
           DB_PASS: ${{ secrets.DB_PASS }}
           DB_ROOT_PASSWORD: ${{ secrets.DB_ROOT_PASSWORD }}
-        run: printf 'DB_USER=petcare\nDB_PASS=%s\nDB_ROOT_PASSWORD=%s\n' "$DB_PASS" "$DB_ROOT_PASSWORD" > .env
+        run: |
+          test -n "$DB_PASS" && test -n "$DB_ROOT_PASSWORD" || exit 1
+          printf 'DB_USER=petcare\nDB_PASS=%s\nDB_ROOT_PASSWORD=%s\n' "$DB_PASS" "$DB_ROOT_PASSWORD" > .env
 
       - name: Subir a API e o banco (Docker Compose)
         run: docker compose up -d --build --wait --wait-timeout 180
@@ -51,9 +54,9 @@ jobs:
         run: docker build --build-arg APP_VERSION=sha-${GITHUB_SHA::7} -t petcare-api:ci .
 
       - name: Mostrar os logs em caso de falha
-        if: failure()
+        if: ${{ failure() && steps.preparar_env.outcome == 'success' }}
         run: docker compose logs
 
       - name: Encerrar os containers
-        if: always()
+        if: ${{ always() && steps.preparar_env.outcome == 'success' }}
         run: docker compose down -v
