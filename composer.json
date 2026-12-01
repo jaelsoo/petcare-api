@@ -1,0 +1,17 @@
+{
+    "name": "jaelsoo/petcare-api",
+    "description": "API REST da clínica veterinária PetCare",
+    "type": "project",
+    "license": "proprietary",
+    "require": {
+        "php": ">=8.2"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^11.5"
+    },
+    "scripts": {
+        "test": "phpunit",
+        "test:unit": "phpunit --testsuite unit",
+        "test:api": "phpunit --testsuite api"
+    }
+}
