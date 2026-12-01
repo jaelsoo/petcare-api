@@ -1,57 +1,59 @@
-name: PetCare - Continuous Integration
+# Pipeline de Integração Contínua da API PetCare
+name: CI
 
 on:
   push:
+    branches: [main]
+    tags: ['v*']
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read
 
 jobs:
-  ci:
-    name: Validacao, testes e build
+  testes:
+    name: Validar e testar
     runs-on: ubuntu-latest
 
-    env:
-      DB_USER: petcare_ci
-      DB_PASS: petcare_ci_test
-      DB_ROOT_PASSWORD: root_ci_test
-      API_URL: http://localhost:8080
-
     steps:
-      - name: Checkout do codigo
+      - name: Obter o código (checkout)
         uses: actions/checkout@v4
 
-      - name: Configurar PHP
+      - name: Preparar o PHP 8.2 e o Composer
         uses: shivammathur/setup-php@v2
         with:
           php-version: '8.2'
-          extensions: pdo_mysql, mbstring, curl, dom, xml
-          tools: composer:v2
+          tools: composer
 
-      - name: Instalar dependencias
-        run: composer install --no-interaction --prefer-dist
+      - name: Instalar as dependências
+        run: composer install --no-interaction --no-progress
 
-      - name: Validar sintaxe PHP
-        run: |
-          find . -path './vendor' -prune -o -name '*.php' -type f -print0 | xargs -0 -n1 php -l
+      - name: Validar a sintaxe dos arquivos PHP
+        run: find . -name '*.php' -not -path './vendor/*' -print0 | xargs -0 -n1 php -l
 
-      - name: Executar testes unitarios
-        run: composer test:unit
+      - name: Testes unitários (PHPUnit)
+        run: vendor/bin/phpunit --testsuite unit --testdox
 
-      - name: Subir API e banco de dados
-        run: docker compose up -d --build --wait
+      - name: Criar o .env a partir dos GitHub Secrets
+        env:
+          DB_PASS: ${{ secrets.DB_PASS }}
+          DB_ROOT_PASSWORD: ${{ secrets.DB_ROOT_PASSWORD }}
+        run: printf 'DB_USER=petcare\nDB_PASS=%s\nDB_ROOT_PASSWORD=%s\n' "$DB_PASS" "$DB_ROOT_PASSWORD" > .env
 
-      - name: Executar testes de API
-        run: composer test:api
+      - name: Subir a API e o banco (Docker Compose)
+        run: docker compose up -d --build --wait --wait-timeout 180
 
-      - name: Construir imagem Docker
-        run: docker build -t petcare-api:ci .
+      - name: Testes de API (PHPUnit)
+        run: vendor/bin/phpunit --testsuite api --testdox
 
-      - name: Exibir logs em caso de falha
+      - name: Construir a imagem Docker (artefato)
+        run: docker build --build-arg APP_VERSION=sha-${GITHUB_SHA::7} -t petcare-api:ci .
+
+      - name: Mostrar os logs em caso de falha
         if: failure()
         run: docker compose logs
 
-      - name: Encerrar containers
+      - name: Encerrar os containers
         if: always()
         run: docker compose down -v
