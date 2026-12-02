@@ -52,6 +52,12 @@ jobs:
           DB_PASS: ${{ secrets.DB_PASS }}
           DB_ROOT_PASSWORD: ${{ secrets.DB_ROOT_PASSWORD }}
         run: |
+          if [[ "$GITHUB_ACTOR" == "dependabot[bot]" ]]; then
+            DB_PASS="$(openssl rand -hex 16)"
+            DB_ROOT_PASSWORD="$(openssl rand -hex 16)"
+            echo "::add-mask::$DB_PASS"
+            echo "::add-mask::$DB_ROOT_PASSWORD"
+          fi
           test -n "$DB_PASS" && test -n "$DB_ROOT_PASSWORD" || exit 1
           printf 'DB_USER=petcare\nDB_PASS=%s\nDB_ROOT_PASSWORD=%s\n' "$DB_PASS" "$DB_ROOT_PASSWORD" > .env
 
