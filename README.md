@@ -22,9 +22,9 @@ código → branch → Pull Request → pipeline (validação + testes) → imag
 
 | Nome | RA | Responsabilidade |
 |---|---|---|
-| Jaelson | __________ | Repositório, Docker, observabilidade e testes (a base) |
-| Bruna | __________ | Pipeline de CI, falha controlada, publicação da imagem e DevSecOps (a automação) |
-| Matheus | __________ | Deploy e rollback, README, evidências e apresentação (a entrega) |
+| Jaelson | 22553914 | Repositório, Docker, observabilidade e testes (a base) |
+| Bruna | 22650015 | Pipeline de CI, falha controlada, publicação da imagem e DevSecOps (a automação) |
+| Matheus | 22505474 | Deploy e rollback, README, evidências e apresentação (a entrega) |
 
 ## Tecnologias e ferramentas
 
